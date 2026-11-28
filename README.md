@@ -16,7 +16,6 @@ B.Tech Computer Science & Engineering, PES University, Bengaluru (2024 - 2028)
 CGPA 9.34/10 · CNR Rao Scholarship (3 sem) · MRD Scholarship (1 sem)
 Research Associate, CCBD-CDSAML Lab (Jul 2026 - present)
 focus: machine learning · backend software engineering · data systems
-525 LeetCode problems solved
 ```
 
 ## `~ $ ls projects --pinned`
