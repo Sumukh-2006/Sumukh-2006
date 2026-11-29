@@ -78,11 +78,32 @@ def render(cfg, repos):
     parts.append(stars(1000, 600, 60))
     for ring, items in enumerate(o["rings"]):
         parts.append(tech_ring(items, ring))
+
+    centre_img_path = o.get("centre_image")
+    centre_full_path = path(centre_img_path) if centre_img_path else None
+    if centre_full_path and os.path.exists(centre_full_path):
+        import base64
+        with open(centre_full_path, "rb") as f:
+            b64 = base64.b64encode(f.read()).decode("ascii")
+        ext = os.path.splitext(centre_full_path)[1].lower().lstrip(".")
+        mime = "image/png" if ext == "png" else "image/jpeg"
+        data_uri = f"data:{mime};base64,{b64}"
+        centre_node = (
+            f'<defs><clipPath id="centre-clip"><circle cx="{CX}" cy="{CY}" r="52"/></clipPath></defs>'
+            f'<circle cx="{CX}" cy="{CY}" r="52" fill="{BLACK}"/>'
+            f'<image href="{data_uri}" xlink:href="{data_uri}" x="{CX - 52}" y="{CY - 52}" width="104" height="104" '
+            f'clip-path="url(#centre-clip)" preserveAspectRatio="xMidYMid slice"/>'
+        )
+    else:
+        centre_node = (
+            f'<circle cx="{CX}" cy="{CY}" r="52" fill="{BLACK}"/>'
+            f'{text(CX, CY + 13, o["initials"], 38, anchor="middle", weight=700)}'
+        )
+
     parts.append(
         f'<circle cx="{CX}" cy="{CY}" r="62" fill="none" stroke="{GOLD}" stroke-width="1">'
         f'<animate attributeName="r" values="58;70;58" dur="4s" repeatCount="indefinite"/></circle>'
-        f'<circle cx="{CX}" cy="{CY}" r="52" fill="{BLACK}"/>'
-        f'{text(CX, CY + 13, o["initials"], 38, anchor="middle", weight=700)}'
+        f'{centre_node}'
         f'<circle cx="{CX}" cy="{CY}" r="52" fill="none" stroke="{GOLD}" stroke-width="2.5"/>'
     )
     parts.append(comets(repos, cfg["max_comets"]))

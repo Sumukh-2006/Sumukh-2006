@@ -12,6 +12,7 @@
   "max_comets": 8,
   "heatmap_weeks": 39,
   "orbit": {
+    "centre_image": "assets/centre.jpg",
     "initials": "SS",
     "name": "Sumukh Shandilya",
     "lines": ["CSE @ PES University", "Research Associate @ CCBD-CDSAML"],

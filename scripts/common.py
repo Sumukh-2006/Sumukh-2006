@@ -43,7 +43,7 @@ def esc(s):
 
 def head(w, h, label):
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
         f'role="img" aria-label="{esc(label)}" font-family="{FONT}">'
         f'<rect width="{w}" height="{h}" rx="16" fill="{BLACK}"/>'
     )
