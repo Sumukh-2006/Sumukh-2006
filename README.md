@@ -21,6 +21,7 @@ focus: machine learning · backend software engineering · data systems
 <p align="center">
   <img src="assets/orbit.svg" width="100%" alt="Sumukh Shandilya at the centre, technologies in orbit and repositories passing as comets">
 </p>
+
 ## `~ $ ls projects --pinned`
 
 <img src="assets/project-map.svg" width="100%" alt="Map of five pinned projects">
