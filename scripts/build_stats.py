@@ -16,11 +16,11 @@ def cell_style(n):
     if n == 0:
         return 14, "hollow"
     if n <= 2:
-        return 6, GOLD
+        return 6, ACCENT
     if n <= 5:
-        return 10, GOLD
+        return 10, ACCENT
     if n <= 10:
-        return 14, GOLD
+        return 14, ACCENT
     return 14, WHITE
 
 
@@ -44,7 +44,7 @@ def render_activity(data, weeks):
         x = 28 + 17 * col + (14 - s) / 2
         y = 102 + 17 * row + (14 - s) / 2
         if style == "hollow":
-            cells.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{s}" height="{s}" rx="3" fill="{BLACK}" stroke="{GOLD}" stroke-width="0.5"><title>{d}: {n}</title></rect>')
+            cells.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{s}" height="{s}" rx="3" fill="{BLACK}" stroke="{ACCENT}" stroke-width="0.5"><title>{d}: {n}</title></rect>')
         else:
             cells.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{s}" height="{s}" rx="3" fill="{style}"><title>{d}: {n}</title></rect>')
         d += timedelta(days=1)
@@ -105,8 +105,8 @@ def render_languages(data, top_n):
         ry = ty - 10
         w = max(6.0, 620 * n / peak)
         out.append(text(28, ty, name, 13))
-        out.append(f'<rect x="190" y="{ry}" width="620" height="12" rx="6" fill="{BLACK}" stroke="{GOLD}" stroke-width="0.6"/>')
-        out.append(f'<rect x="190" y="{ry}" width="{w:.1f}" height="12" rx="6" fill="{GOLD}"></rect>')
+        out.append(f'<rect x="190" y="{ry}" width="620" height="12" rx="6" fill="{BLACK}" stroke="{ACCENT}" stroke-width="0.6"/>')
+        out.append(f'<rect x="190" y="{ry}" width="{w:.1f}" height="12" rx="6" fill="{ACCENT}"></rect>')
         out.append(text(880, ty, f"{100 * n / total:.1f}%", 13, anchor="end", weight=700))
         out.append(text(972, ty, f"{n:,}", 11, anchor="end"))
     n_repos = NUMBER_WORDS.get(len(load("config.json")["repos"]), "The")

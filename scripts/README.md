@@ -2,7 +2,7 @@
 
 | Asset | Source | Refresh |
 |---|---|---|
-| `orbit.svg` | `data/config.json` (tech rings) + `data/repos.json` (comets) | daily, GitHub Action |
+| `orbit.svg` | `data/config.json` (tech rings) + `data/repos.json` (comets) + `data/centre.png` (centre graphic, embedded as base64; delete `centre_image` from the config to fall back to initials) | daily, GitHub Action |
 | `activity.svg` | `data/activity.json` | daily, GitHub Action |
 | `languages.svg` | `data/languages.json` | daily, GitHub Action |
 | `containment.svg` | computed with NetworkX from the topology in `build_containment.py` | manual |

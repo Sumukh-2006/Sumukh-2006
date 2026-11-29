@@ -3,8 +3,10 @@
   python scripts/build_orbit.py            # render from data/repos.json (offline)
   python scripts/build_orbit.py --online   # refresh data/repos.json from the GitHub API first
 """
+import base64
 import datetime as dt
 import math
+import os
 import sys
 
 from common import *
@@ -27,14 +29,14 @@ def ring_path(rx, ry):
 def tech_ring(items, ring):
     rx, ry = RINGS[ring]
     p = ring_path(rx, ry)
-    out = [f'<path d="{p}" fill="none" stroke="{GOLD}" stroke-width="1" stroke-linecap="round" stroke-dasharray="0.1 9"/>']
+    out = [f'<path d="{p}" fill="none" stroke="{ACCENT}" stroke-width="1" stroke-linecap="round" stroke-dasharray="0.1 9"/>']
     for i, label in enumerate(items):
         w = pill_w(label)
         begin = RING_PHASE[ring] + i * ORBIT_DUR / len(items)
         out.append(
             f'<g><animateMotion dur="{ORBIT_DUR}s" begin="-{begin:.2f}s" repeatCount="indefinite" path="{p}"/>'
-            f'<rect x="{-w / 2:.1f}" y="-12" width="{w}" height="24" rx="12" fill="{BLACK}" stroke="{GOLD}"/>'
-            f'<circle cx="{-w / 2 + 12:.1f}" cy="0" r="4" fill="{GOLD}"/>'
+            f'<rect x="{-w / 2:.1f}" y="-12" width="{w}" height="24" rx="12" fill="{BLACK}" stroke="{ACCENT}"/>'
+            f'<circle cx="{-w / 2 + 12:.1f}" cy="0" r="4" fill="{ACCENT}"/>'
             f'{text(7, 4, label, 12, anchor="middle")}</g>'
         )
     return "".join(out)
@@ -66,46 +68,47 @@ def comets(repos, limit):
         mv = kf("transform", [(t0, f"{sx},{y0}"), (t1, f"{ex:.0f},{y1}")], T, tag="animateTransform", extra='type="translate"')
         out.append(
             f'<g opacity="0">{op}{mv}'
-            f'<g transform="rotate({ang:.1f})"><line x1="-90" y1="0" x2="0" y2="0" stroke="{GOLD}" stroke-width="2"/></g>'
+            f'<g transform="rotate({ang:.1f})"><line x1="-90" y1="0" x2="0" y2="0" stroke="{ACCENT}" stroke-width="2"/></g>'
             f'<circle r="4" fill="{WHITE}"/>{text(10, 4, label, 12)}</g>'
         )
     return "".join(out)
 
 
+CENTRE_R = 64   # radius of the centre graphic (inner orbit clears it by ~16px)
+
+
+def centre_graphic(cfg):
+    """Slowly rotating halftone image if data/<centre_image> exists, otherwise the initials badge."""
+    o = cfg["orbit"]
+    img = path("data", o.get("centre_image", ""))
+    if o.get("centre_image") and os.path.exists(img):
+        b64 = base64.b64encode(open(img, "rb").read()).decode()
+        big = CENTRE_R * 2 * 1.22   # the source fades out toward its edges; zoom so the bright ring fills the disc
+        return (
+            f'<circle cx="{CX}" cy="{CY}" r="{CENTRE_R + 8}" fill="none" stroke="{ACCENT}" stroke-width="1" opacity="0.55">'
+            f'<animate attributeName="r" values="{CENTRE_R + 6};{CENTRE_R + 14};{CENTRE_R + 6}" dur="4s" repeatCount="indefinite"/></circle>'
+            f'<circle cx="{CX}" cy="{CY}" r="{CENTRE_R}" fill="{BLACK}"/>'
+            f'<clipPath id="centre-clip"><circle cx="{CX}" cy="{CY}" r="{CENTRE_R}"/></clipPath>'
+            f'<g clip-path="url(#centre-clip)"><g><animateTransform attributeName="transform" type="rotate" from="0 {CX} {CY}" to="360 {CX} {CY}" dur="120s" repeatCount="indefinite"/>'
+            f'<image xlink:href="data:image/png;base64,{b64}" x="{CX - big / 2:.1f}" y="{CY - big / 2:.1f}" width="{big:.1f}" height="{big:.1f}"/></g></g>'
+        )
+    return (
+        f'<circle cx="{CX}" cy="{CY}" r="62" fill="none" stroke="{ACCENT}" stroke-width="1">'
+        f'<animate attributeName="r" values="58;70;58" dur="4s" repeatCount="indefinite"/></circle>'
+        f'<circle cx="{CX}" cy="{CY}" r="52" fill="{BLACK}"/>'
+        f'{text(CX, CY + 13, o["initials"], 38, anchor="middle", weight=700)}'
+        f'<circle cx="{CX}" cy="{CY}" r="52" fill="none" stroke="{ACCENT}" stroke-width="2.5"/>'
+    )
+
+
 def render(cfg, repos):
     o = cfg["orbit"]
     parts = [head(1000, 600, f"{o['name']} at the centre, technologies in orbit, repositories passing as comets")]
+    parts[0] = parts[0].replace('<svg xmlns="http://www.w3.org/2000/svg"', '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"', 1)
     parts.append(stars(1000, 600, 60))
     for ring, items in enumerate(o["rings"]):
         parts.append(tech_ring(items, ring))
-
-    centre_img_path = o.get("centre_image")
-    centre_full_path = path(centre_img_path) if centre_img_path else None
-    if centre_full_path and os.path.exists(centre_full_path):
-        import base64
-        with open(centre_full_path, "rb") as f:
-            b64 = base64.b64encode(f.read()).decode("ascii")
-        ext = os.path.splitext(centre_full_path)[1].lower().lstrip(".")
-        mime = "image/png" if ext == "png" else "image/jpeg"
-        data_uri = f"data:{mime};base64,{b64}"
-        centre_node = (
-            f'<defs><clipPath id="centre-clip"><circle cx="{CX}" cy="{CY}" r="52"/></clipPath></defs>'
-            f'<circle cx="{CX}" cy="{CY}" r="52" fill="{BLACK}"/>'
-            f'<image href="{data_uri}" xlink:href="{data_uri}" x="{CX - 52}" y="{CY - 52}" width="104" height="104" '
-            f'clip-path="url(#centre-clip)" preserveAspectRatio="xMidYMid slice"/>'
-        )
-    else:
-        centre_node = (
-            f'<circle cx="{CX}" cy="{CY}" r="52" fill="{BLACK}"/>'
-            f'{text(CX, CY + 13, o["initials"], 38, anchor="middle", weight=700)}'
-        )
-
-    parts.append(
-        f'<circle cx="{CX}" cy="{CY}" r="62" fill="none" stroke="{GOLD}" stroke-width="1">'
-        f'<animate attributeName="r" values="58;70;58" dur="4s" repeatCount="indefinite"/></circle>'
-        f'{centre_node}'
-        f'<circle cx="{CX}" cy="{CY}" r="52" fill="none" stroke="{GOLD}" stroke-width="2.5"/>'
-    )
+    parts.append(centre_graphic(cfg))
     parts.append(comets(repos, cfg["max_comets"]))
     parts.append(text(28, 40, o["name"], 24, weight=700))
     for i, line in enumerate(o["lines"]):

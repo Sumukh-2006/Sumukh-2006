@@ -109,11 +109,11 @@ def build():
             ev_s.append((infect[u] + 0.25, RED))
             ev_f.append((infect[u] + 0.25, RED))
             if same_scc:
-                ev_s.append((t_scc, GOLD)); ev_f.append((t_scc, GOLD))
+                ev_s.append((t_scc, ACCENT)); ev_f.append((t_scc, ACCENT))
             if incident:
                 ev_o.append((t_rev, 0.1))
             else:
-                ev_s.append((t_rev, GOLD)); ev_f.append((t_rev, GOLD))
+                ev_s.append((t_rev, ACCENT)); ev_f.append((t_rev, ACCENT))
         ev_s.append((t_reset, GREY)); ev_f.append((t_reset, GREY)); ev_o.append((t_reset, 1))
         # keep resets from colliding with earlier events
         def build_pts(init, events, reset_val):
@@ -142,10 +142,10 @@ def build():
         elif in_r:
             ev_stroke.append((infect[nid], RED)); ev_fill.append((infect[nid], "#2B0A0A"))
         if is_fvs:
-            ev_stroke.append((t_fvs, GOLD)); ev_fill.append((t_fvs, GOLD)); ev_label.append((t_fvs, BLACK))
+            ev_stroke.append((t_fvs, ACCENT)); ev_fill.append((t_fvs, ACCENT)); ev_label.append((t_fvs, BLACK))
             ev_op.append((t_rev, 0.15))
         elif in_r:
-            ev_stroke.append((t_rev, GOLD)); ev_fill.append((t_rev, BLACK))
+            ev_stroke.append((t_rev, ACCENT)); ev_fill.append((t_rev, BLACK))
             if nid == SRC:
                 ev_label.append((t_rev, WHITE))
 
@@ -165,7 +165,7 @@ def build():
         if nid in scc_nodes:
             ring_pts = [(0, 0), (t_scc, 0), (t_scc + 0.4, 1), (t_rev, 1), (t_rev + 0.4, 0), (T, 0)]
             out.append(
-                f'<circle cx="{x}" cy="{y}" r="{RAD + 8}" fill="none" stroke="{GOLD}" stroke-width="1.5" stroke-dasharray="3 4" opacity="0">'
+                f'<circle cx="{x}" cy="{y}" r="{RAD + 8}" fill="none" stroke="{ACCENT}" stroke-width="1.5" stroke-dasharray="3 4" opacity="0">'
                 f'{kf("opacity", ring_pts, T)}</circle>'
             )
     # compromise shockwave on a_c
@@ -181,7 +181,7 @@ def build():
         x, y, _ = NODES[nid]
         y += DY
         out.append(
-            f'<circle cx="{x}" cy="{y}" r="{RAD}" fill="none" stroke="{GOLD}" stroke-width="2" opacity="0">'
+            f'<circle cx="{x}" cy="{y}" r="{RAD}" fill="none" stroke="{ACCENT}" stroke-width="2" opacity="0">'
             f'{kf("r", [(0, RAD), (t_fvs, RAD), (t_fvs + 1.2, RAD + 20), (T, RAD + 20)], T)}'
             f'{kf("opacity", [(0, 0), (t_fvs - 0.01, 0), (t_fvs, 0.9), (t_fvs + 1.2, 0), (T, 0)], T)}</circle>'
         )
@@ -204,13 +204,13 @@ def build():
             pts += [(a + 0.3, 1)]
         pts += [(b, 1), (b + 0.3, 0.7), (t_reset, 0.7), (t_end_reset, 0.3 if a > 0 else 1), (T, 0.3 if a > 0 else 1)]
         out.append(f'<g opacity="{0.3 if a > 0 else 1}">{kf("opacity", pts, T)}'
-                   f'{text(px, y, num, 12, GOLD, weight=700)}{text(px + 30, y, label, 13)}</g>')
+                   f'{text(px, y, num, 12, ACCENT, weight=700)}{text(px + 30, y, label, 13)}</g>')
         dot_pts = [(0, 1 if a == 0 else 0), (max(a - 0.01, 0), 1 if a == 0 else 0), (a + 0.3, 1), (b, 1), (b + 0.3, 0), (t_reset, 0), (t_end_reset, 1 if a == 0 else 0), (T, 1 if a == 0 else 0)]
-        out.append(f'<circle cx="{px - 14}" cy="{y - 4}" r="3.5" fill="{GOLD}" opacity="0">{kf("opacity", dot_pts, T)}</circle>')
+        out.append(f'<circle cx="{px - 14}" cy="{y - 4}" r="3.5" fill="{ACCENT}" opacity="0">{kf("opacity", dot_pts, T)}</circle>')
 
-    out.append(f'<line x1="{px - 20}" y1="{118 + 38 * 6 - 8}" x2="972" y2="{118 + 38 * 6 - 8}" stroke="{GOLD}" stroke-width="0.6" stroke-dasharray="1 4"/>')
+    out.append(f'<line x1="{px - 20}" y1="{118 + 38 * 6 - 8}" x2="972" y2="{118 + 38 * 6 - 8}" stroke="{ACCENT}" stroke-width="0.6" stroke-dasharray="1 4"/>')
     out.append(text(px, 118 + 38 * 6 + 20, "min revocation budget", 11, extra='letter-spacing="1.5"'))
-    out.append(text(px, 118 + 38 * 6 + 46, f"τ_FVS( G[R(a_c)] ) = {k}", 20, GOLD, weight=700))
+    out.append(text(px, 118 + 38 * 6 + 46, f"τ_FVS( G[R(a_c)] ) = {k}", 20, ACCENT, weight=700))
     out.append(text(28, 438, f"Illustrative {len(NODES)}-agent topology, computed with NetworkX (scripts/build_containment.py). u → v means u can influence v.", 10.5))
     out.append("</svg>")
     svg = "".join(out)

@@ -21,18 +21,18 @@ def render(data):
         out.append(text(700, 98, "RECOVERY TIME", 10, extra='letter-spacing="1.5"'))
     for i, s in enumerate(sc):
         y = ROW0 + STEP * i
-        out.append(f'<line x1="28" y1="{y - 18}" x2="972" y2="{y - 18}" stroke="{GOLD}" stroke-width="0.4" stroke-dasharray="1 5"/>')
+        out.append(f'<line x1="28" y1="{y - 18}" x2="972" y2="{y - 18}" stroke="{ACCENT}" stroke-width="0.4" stroke-dasharray="1 5"/>')
         out.append(text(28, y + 4, s["name"], 14, weight=700))
         ok = s["result"].lower() == "pass"
-        chip_fill = GOLD if ok else RED
+        chip_fill = ACCENT if ok else RED
         out.append(f'<rect x="262" y="{y - 12}" width="62" height="22" rx="11" fill="{chip_fill}"/>')
         out.append(text(293, y + 3, "PASS" if ok else "FAIL", 11, BLACK, "middle", 700))
         if s.get("detail"):
             out.append(text(344, y + 4, s["detail"], 12))
         if timed and s.get("recovery_seconds") is not None:
             w = max(6.0, 190 * s["recovery_seconds"] / peak)
-            out.append(f'<rect x="700" y="{y - 6}" width="190" height="12" rx="6" fill="{BLACK}" stroke="{GOLD}" stroke-width="0.6"/>')
-            out.append(f'<rect x="700" y="{y - 6}" width="{w:.1f}" height="12" rx="6" fill="{GOLD}"/>')
+            out.append(f'<rect x="700" y="{y - 6}" width="190" height="12" rx="6" fill="{BLACK}" stroke="{ACCENT}" stroke-width="0.6"/>')
+            out.append(f'<rect x="700" y="{y - 6}" width="{w:.1f}" height="12" rx="6" fill="{ACCENT}"/>')
             out.append(text(972, y + 4, f"{s['recovery_seconds']:g} s", 12, anchor="end", weight=700))
     out.append("</svg>")
     return "".join(out)

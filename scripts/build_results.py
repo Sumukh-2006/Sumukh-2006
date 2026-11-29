@@ -26,10 +26,10 @@ def render(d, demo=False):
     for i, r in enumerate(rows):
         ty = 112 + 32 * i
         ours = bool(r.get("ours"))
-        out.append(text(28, ty, r["name"], 13, GOLD if ours else WHITE, weight=700 if ours else 400))
-        out.append(f'<rect x="250" y="{ty - 10}" width="560" height="12" rx="6" fill="{BLACK}" stroke="{GOLD}" stroke-width="0.6"/>')
+        out.append(text(28, ty, r["name"], 13, ACCENT if ours else WHITE, weight=700 if ours else 400))
+        out.append(f'<rect x="250" y="{ty - 10}" width="560" height="12" rx="6" fill="{BLACK}" stroke="{ACCENT}" stroke-width="0.6"/>')
         w = max(6.0, 560 * r["value"] / peak)
-        out.append(f'<rect x="250" y="{ty - 10}" width="{w:.1f}" height="12" rx="6" fill="{GOLD if ours else WHITE}"/>')
+        out.append(f'<rect x="250" y="{ty - 10}" width="{w:.1f}" height="12" rx="6" fill="{ACCENT if ours else WHITE}"/>')
         out.append(text(880, ty, f"{r['value']:g}{d.get('unit', '')}", 13, anchor="end", weight=700))
     runs = f"{d['runs']:,} runs  ·  " if d.get("runs") else ""
     out.append(text(28, foot, runs + d["note"], 10.5))

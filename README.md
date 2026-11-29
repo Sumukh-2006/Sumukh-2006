@@ -1,3 +1,13 @@
+<p align="center">
+  <img src="assets/orbit.svg" width="100%" alt="Sumukh Shandilya at the centre, technologies in orbit and repositories passing as comets">
+</p>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/sumukh-shandilya-2172393a1/">LinkedIn</a> ·
+  <a href="https://leetcode.com/u/Sumukh_Shandilya/">LeetCode</a> ·
+  <a href="https://github.com/Sumukh-2006?tab=repositories">All repositories</a>
+</p>
+
 ## `~ $ whoami`
 
 ```text
@@ -6,20 +16,8 @@ B.Tech Computer Science & Engineering, PES University, Bengaluru (2024 - 2028)
 CGPA 9.34/10 · CNR Rao Scholarship (3 sem) · MRD Scholarship (1 sem)
 Research Associate, CCBD-CDSAML Lab (Jul 2026 - present)
 focus: machine learning · backend software engineering · data systems
-
+525 LeetCode problems solved
 ```
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/sumukh-shandilya-2172393a1/">LinkedIn</a> ·
-  <a href="https://leetcode.com/u/Sumukh_Shandilya/">LeetCode</a> ·
-  <a href="https://github.com/Sumukh-2006?tab=repositories">All repositories</a>
-</p>
-
-
-<p align="center">
-  <img src="assets/orbit.svg" width="100%" alt="Sumukh Shandilya at the centre, technologies in orbit and repositories passing as comets">
-</p>
-
 
 ## `~ $ ls projects --pinned`
 
