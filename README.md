@@ -7,7 +7,7 @@ CGPA 9.34/10 · CNR Rao Scholarship (3 sem) · MRD Scholarship (1 sem)
 Research Associate, CCBD-CDSAML Lab (Jul 2026 - present)
 focus: machine learning · backend software engineering · data systems
 ```
-
+<br>
 
 <p align="center">
   <a href="https://www.linkedin.com/in/sumukh-shandilya-2172393a1/">LinkedIn</a> ·
@@ -15,7 +15,7 @@ focus: machine learning · backend software engineering · data systems
   <a href="https://github.com/Sumukh-2006?tab=repositories">All repositories</a>
 </p>
 
-
+<br>
 
 
 <p align="center">
