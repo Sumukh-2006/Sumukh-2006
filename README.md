@@ -43,13 +43,7 @@ focus: machine learning · backend software engineering · data systems
 Kafka → Spark Structured Streaming → Iceberg on HDFS → Streamlit dashboard
 ```
 
-| Run | Result |
-|---|---|
-| Baseline | 1,990 decisions and 129 alerts, **0 mismatches** |
-| Executor failure | Pass |
-| Data under 1 minute late | 7 late rows accepted, no decision changed |
-| Master and driver failure | Pass, after manual restart from the same checkpoint |
-| Data later than the watermark | 7 late rows absent, as expected |
+<img src="assets/fraud-resilience.svg" width="100%" alt="Fraud Monitor scenarios: baseline with 1,990 decisions, 129 alerts and 0 mismatches; executor failure pass; data under 1 minute late accepted with no decision changed; master and driver failure pass after manual restart from the same checkpoint; data later than the watermark absent as expected">
 
 - 2,000 transactions in, scored in 10-second micro-batches by 3 sliding-window rules and 1 stateless rule, plus a composite decision
 - **My part:** HDFS and the Iceberg warehouse, the two Spark workers, the verifier, the Spark SQL endpoint and the Streamlit dashboard
@@ -109,6 +103,15 @@ weather, air-quality and social signals → pin-code disruption index (every 5 m
 runtime trust graph → strongly connected components → feedback vertex set → revoke
 ```
 
+<img src="assets/containment.svg" width="100%" alt="Animation: a compromised agent, the agents it can reach, the cycles among them, and the minimum feedback vertex set that is revoked so the reachable graph becomes acyclic">
+
+<!--
+  Results chart: enable once data/containment_results.json is filled with verified numbers.
+    python scripts/build_results.py     (refuses to render until the data is complete)
+  then uncomment:
+<img src="assets/containment-results.svg" width="100%" alt="Agent containment compared with nine baseline policies">
+-->
+
 - A graph-based method for containing a compromised agent by cutting the cycles it can spread through
 - Simulator comparing the method against 9 baseline policies
 - TLA+ models checked on 4 symbolic topology abstractions
@@ -130,3 +133,5 @@ runtime trust graph → strongly connected components → feedback vertex set �
 | Web and backend | React, Next.js, Node.js, FastAPI, REST APIs, JWT, PostgreSQL, MongoDB, pgvector, Neo4j, Redis |
 | Engineering | Data structures and algorithms, OOP, debugging, GitHub Actions, Git, Docker, Claude Code |
 | Data and ML | Kafka, PySpark Structured Streaming, Iceberg, HDFS, scikit-learn, XGBoost |
+
+<sub>Activity, languages and orbit refresh daily via GitHub Actions (<code>scripts/</code>).</sub>

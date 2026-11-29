@@ -1,0 +1,37 @@
+{
+  "github_user": "Sumukh-2006",
+  "timezone": "Asia/Kolkata",
+  "author_emails": [],
+  "repos": [
+    "Distributed-Fraud-Monitoring-System",
+    "DBMS_Mini-Project",
+    "SE-Mini-Project_Team-H-12",
+    "DEVTrails",
+    "Structural-Containment-in-LLM-Multi-Agent-Systems"
+  ],
+  "max_comets": 8,
+  "heatmap_weeks": 39,
+  "orbit": {
+    "initials": "SS",
+    "name": "Sumukh Shandilya",
+    "lines": ["CSE @ PES University", "Research Associate @ CCBD-CDSAML"],
+    "rings": [
+      ["Python", "JavaScript", "C++", "C"],
+      ["SQL", "React", "Next.js", "Node.js", "FastAPI"],
+      ["PostgreSQL", "MongoDB", "pgvector", "Neo4j", "Redis", "JWT"],
+      ["Kafka", "PySpark", "Iceberg", "HDFS", "scikit-learn", "XGBoost", "Docker", "Git"]
+    ]
+  },
+  "languages": {
+    "top_n": 6,
+    "exclude_ext": [".ipynb", ".csv", ".json", ".md", ".txt", ".lock", ".svg", ".png", ".jpg", ".jpeg", ".gif", ".pdf", ".xlsx", ".parquet", ".log"],
+    "exclude_paths": ["node_modules/", "dist/", "build/", ".next/", "vendor/", "package-lock.json"],
+    "ext_map": {
+      ".js": "JavaScript", ".jsx": "JavaScript", ".mjs": "JavaScript", ".cjs": "JavaScript",
+      ".ts": "TypeScript", ".tsx": "TypeScript",
+      ".py": "Python", ".sql": "SQL", ".css": "CSS", ".scss": "CSS", ".html": "HTML",
+      ".cpp": "C++", ".cc": "C++", ".cxx": "C++", ".hpp": "C++", ".h": "C++",
+      ".c": "C", ".tla": "TLA+"
+    }
+  }
+}

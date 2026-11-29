@@ -1,0 +1,11 @@
+{
+  "title": "Fraud Monitor: failure and late-data scenarios",
+  "subtitle": "2,000 transactions in, 10-second micro-batches",
+  "scenarios": [
+    {"name": "Baseline", "detail": "1,990 decisions · 129 alerts · 0 mismatches", "result": "pass", "recovery_seconds": null},
+    {"name": "Executor failure", "detail": "", "result": "pass", "recovery_seconds": null},
+    {"name": "Data under 1 min late", "detail": "7 late rows accepted · no decision changed", "result": "pass", "recovery_seconds": null},
+    {"name": "Master + driver failure", "detail": "manual restart from the same checkpoint", "result": "pass", "recovery_seconds": null},
+    {"name": "Data past the watermark", "detail": "7 late rows absent, as expected", "result": "pass", "recovery_seconds": null}
+  ]
+}
