@@ -5,7 +5,7 @@ Sumukh Shandilya
 B.Tech Computer Science & Engineering, PES University, Bengaluru (2024 - 2028)
 CGPA 9.34/10 · CNR Rao Scholarship (3 sem) · MRD Scholarship (1 sem)
 Research Associate, CCBD-CDSAML Lab (Jul 2026 - present)
-focus: machine learning · backend software engineering · data systems
+focus: backend software engineering · data systems · machine learning
 ```
 <br>
 
@@ -50,7 +50,7 @@ Kafka → Spark Structured Streaming → Iceberg on HDFS → Streamlit dashboard
 <img src="assets/fraud-resilience.svg" width="100%" alt="Fraud Monitor scenarios: baseline with 1,990 decisions, 129 alerts and 0 mismatches; executor failure pass; data under 1 minute late accepted with no decision changed; master and driver failure pass after manual restart from the same checkpoint; data later than the watermark absent as expected">
 
 - 2,000 transactions in, scored in 10-second micro-batches by 3 sliding-window rules and 1 stateless rule, plus a composite decision
-- **My part:** HDFS and the Iceberg warehouse, the two Spark workers, the verifier, the Spark SQL endpoint and the Streamlit dashboard
+- **My part:** storage and compute backend: HDFS, Iceberg and the Spark executors processing the Kafka stream, plus the verifier, the Spark SQL endpoint and the Streamlit dashboard
 - `PySpark` `HDFS` `Apache Iceberg` `Spark SQL` `Streamlit`
 
 ## `~ $ cat interntrack.md`
