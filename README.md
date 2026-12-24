@@ -1,141 +1,116 @@
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/hero-phone-dark.svg">
+  <source media="(max-width: 640px)" srcset="assets/hero-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" width="100%" alt="Sumukh Shandilya, computer science student and backend engineer. CGPA 9.34, 550 LeetCode problems, Research Associate. A MacBook starts a backend, loses one of its servers, and the backend keeps running.">
+</picture>
+
+<a href="https://sumukhshandilya.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/portfolio-dark.svg"><img src="assets/buttons/portfolio-light.svg" height="40" alt="Portfolio"></picture></a> <a href="https://www.linkedin.com/in/sumukh-shandilya-2172393a1/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/linkedin-dark.svg"><img src="assets/buttons/linkedin-light.svg" height="40" alt="LinkedIn"></picture></a> <a href="https://leetcode.com/u/Sumukh_Shandilya/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/leetcode-dark.svg"><img src="assets/buttons/leetcode-light.svg" height="40" alt="LeetCode"></picture></a>
+
 ## `~ $ whoami`
 
-```text
-Sumukh Shandilya
-B.Tech Computer Science & Engineering, PES University, Bengaluru (2024 - 2028)
-CGPA 9.34/10 · CNR Rao Scholarship (3 sem) · MRD Scholarship (1 sem)
-Research Associate, CCBD-CDSAML Lab (Jul 2026 - present)
-focus: backend software engineering · data systems · machine learning
-```
+- **Studying** Computer Science and Engineering at PES University, Bengaluru (B.Tech, 2024 to 2028), on the CNR Rao and MRD scholarships.
+- **Building** backends and data systems that keep working when things break.
+- **Researching** how to contain hacked AI agents, at the CCBD-CDSAML Lab.
+
+## `~ $ ls projects`
+
+Click a picture to open the project. Each one has a short video.
+
+<a href="https://github.com/Sumukh-2006/Distributed-Fraud-Monitoring-System"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tiles/fraud-dark.svg"><img src="assets/tiles/fraud-light.svg" width="404" alt="Fraud Monitor: catches suspicious payments as they happen"></picture></a>&nbsp;
+<a href="https://github.com/Sumukh-2006/InternTrack"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tiles/interntrack-dark.svg"><img src="assets/tiles/interntrack-light.svg" width="404" alt="InternTrack: campus placements, from application to offer"></picture></a>
+<a href="https://github.com/Sumukh-2006/CareConsole"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tiles/careconsole-dark.svg"><img src="assets/tiles/careconsole-light.svg" width="404" alt="CareConsole: a hospital front desk that lives in the terminal"></picture></a>&nbsp;
+<a href="https://github.com/Sumukh-2006/GigKavach"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tiles/gigkavach-dark.svg"><img src="assets/tiles/gigkavach-light.svg" width="404" alt="GigKavach: income cover for gig workers in bad weather"></picture></a>
+<a href="https://github.com/Sumukh-2006/Structural-Containment-in-LLM-Multi-Agent-Systems"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tiles/containment-dark.svg"><img src="assets/tiles/containment-light.svg" width="404" alt="Agent Containment: stops one hacked AI agent infecting the rest"></picture></a>&nbsp;
+<a href="https://github.com/Sumukh-2006/PathSnap"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tiles/pathsnap-dark.svg"><img src="assets/tiles/pathsnap-light.svg" width="404" alt="PathSnap: turns messy GPS into the road really driven"></picture></a>
+
+**Want the engineering details?** Open a file.
+
+<details>
+<summary><code>cat fraud-monitor.md</code>&nbsp; 2,000 payments scored in near real time, even when parts of the cluster fail</summary>
 <br>
 
-<p align="center">
-  <a href="https://sumukhshandilya.vercel.app/">Portfolio</a> .
-  <a href="https://www.linkedin.com/in/sumukh-shandilya-2172393a1/">LinkedIn</a> ·
-  <a href="https://leetcode.com/u/Sumukh_Shandilya/">LeetCode</a> ·
-  <a href="https://github.com/Sumukh-2006?tab=repositories">All repositories</a>
-</p>
+Kafka feeds Spark Structured Streaming, which writes to Iceberg tables on HDFS and a Streamlit dashboard. Team of 3.
 
+- **My part:** the storage and compute backend (HDFS, Iceberg and the Spark executors processing the Kafka stream), plus the verifier, the Spark SQL endpoint and the dashboard
+- 1,990 decisions and 129 alerts with 0 mismatches against the expected answers
+- Recovered from an executor failure by itself, and from a driver failure after a restart
+
+</details>
+
+<details>
+<summary><code>cat interntrack.md</code>&nbsp; student, recruiter and admin portals on one 17-table database</summary>
 <br>
 
+Next.js on top of PostgreSQL with pgvector for core records, and MongoDB for documents and reviews. Team of 2.
 
-<p align="center">
-  <img src="assets/orbit.svg" width="100%" alt="Sumukh Shandilya at the centre, technologies in orbit and repositories passing as comets">
-</p>
-
-## `~ $ ls projects --pinned`
-
-<img src="assets/project-map.svg" width="100%" alt="Map of five pinned projects">
-
-| # | Project | In one line | Highlight |
-|:-:|---|---|---|
-| 01 | [**Fraud Monitor**](https://github.com/Sumukh-2006/Distributed-Fraud-Monitoring-System) | Near real-time distributed fraud detection | **0** mismatches on baseline |
-| 02 | [**InternTrack**](https://github.com/Sumukh-2006/InternTrack) | Campus internship placement platform | **17**-table SQL schema |
-| 03 | [**CareConsole**](https://github.com/Sumukh-2006/CareConsole) | Role-based hospital workflows in the terminal | **32** GoogleTest cases |
-| 04 | [**GigKavach**](https://github.com/Sumukh-2006/GigKavach) | Parametric income protection for gig workers | Hackathon build |
-| 05 | [**Agent Containment**](https://github.com/Sumukh-2006/Structural-Containment-in-LLM-Multi-Agent-Systems) | Containing compromised agents in multi-agent LLM systems | TLA+ model checked |
-
-## `~ $ git log --projects`
-
-<img src="assets/timeline.svg" width="100%" alt="Timeline of the pinned projects by first commit">
-
-## `~ $ cat fraud-monitor.md`
-
-**[Near real-time distributed fraud monitoring](https://github.com/Sumukh-2006/Distributed-Fraud-Monitoring-System)** · team of 3
-
-```text
-Kafka → Spark Structured Streaming → Iceberg on HDFS → Streamlit dashboard
-```
-
-<img src="assets/fraud-resilience.svg" width="100%" alt="Fraud Monitor scenarios: baseline with 1,990 decisions, 129 alerts and 0 mismatches; executor failure pass; data under 1 minute late accepted with no decision changed; master and driver failure pass after manual restart from the same checkpoint; data later than the watermark absent as expected">
-
-- 2,000 transactions in, scored in 10-second micro-batches by 3 sliding-window rules and 1 stateless rule, plus a composite decision
-- **My part:** storage and compute backend: HDFS, Iceberg and the Spark executors processing the Kafka stream, plus the verifier, the Spark SQL endpoint and the Streamlit dashboard
-- `PySpark` `HDFS` `Apache Iceberg` `Spark SQL` `Streamlit`
-
-## `~ $ cat interntrack.md`
-
-**[InternTrack](https://github.com/Sumukh-2006/InternTrack): internship placement platform** · team of 2
-
-```text
-student · recruiter · admin portals → Next.js route handlers
-  → PostgreSQL + pgvector (core records)  ·  MongoDB (documents and reviews)
-```
-
-- 17-table PostgreSQL schema; applications, stage changes and offers run through stored procedures
-- `SELECT ... FOR UPDATE` row locks for competing offers, triggers that block clashing interviews
-- Recommendations blend skill coverage (60%) with pgvector similarity (40%) over 384-d keyword-based vectors, indexed with HNSW
-- bcrypt password hashing, JWT in HttpOnly cookies, role-based access
+- Row locks settle competing offers, and triggers block clashing interviews
+- Recommendations blend skill coverage (60%) with pgvector similarity (40%)
 - 40 database and HTTP tests, including concurrency scenarios
-- `Next.js` `Node.js` `PostgreSQL` `pgvector` `MongoDB` `Docker Compose`
 
-## `~ $ cat careconsole.md`
+</details>
 
-**[CareConsole](https://github.com/Sumukh-2006/CareConsole): hospital management system** · team of 4, two sprints
+<details>
+<summary><code>cat careconsole.md</code>&nbsp; bookings, roles and logins for a hospital, in C++17</summary>
+<br>
 
-```text
-console UI → service layer (validation, permissions)
-  → SQLite (prepared statements, transactions)
-```
+A console app with a service layer over SQLite, for admins, receptionists and doctors. Team of 4, two sprints.
 
-- Admin, receptionist and doctor roles; 15-minute appointment slots checked against availability and existing bookings
-- 32 GoogleTest cases plus console checks; GitHub Actions runs the build, tests, cppcheck and Valgrind
-- **My part:** login with salted SHA-256, role-based access control, three-attempt lockout, logout and parameterized SQL
-- Academic scope: a console application, not a clinical system
-- `C++17` `SQLite` `CMake` `OpenSSL` `GoogleTest`
+- **My part:** login with salted SHA-256, role-based access, three-attempt lockout and parameterized SQL
+- 15-minute appointment slots, checked against availability and existing bookings
+- 32 GoogleTest cases, with cppcheck and Valgrind in GitHub Actions
 
-## `~ $ cat gigkavach.md`
+</details>
 
-**[GigKavach](https://github.com/Sumukh-2006/GigKavach): parametric income protection** · team of 4, hackathon project
+<details>
+<summary><code>cat gigkavach.md</code>&nbsp; a disruption score for every pin code, every 5 minutes</summary>
+<br>
 
-```text
-weather, air-quality and social signals → pin-code disruption index (every 5 min)
-  → eligibility and fraud checks → payout calculation
-```
+Weather, air-quality and social signals become a score that decides when a delivery worker should be paid. Team of 4, hackathon project.
 
-- Built for delivery workers whose income drops during local disruptions
-- Disruption Composite Index with layered fallbacks when live sources fail
-- Payout amounts are modelled with XGBoost; the payment-gateway transfer is not implemented
-- **My part:** backend and Disruption Composite Index engine, payout calculation API and NLP integration
-- `FastAPI` `React` `PostgreSQL (Supabase)` `Redis` `XGBoost`
+- **My part:** the FastAPI backend and disruption score engine, the payout calculation API and the NLP integration
+- Falls back to other sources when a live feed fails
+- XGBoost works out the payout amount; the actual bank transfer is not implemented
 
-## `~ $ cat agent-containment.md`
+</details>
 
-**[Structural containment in LLM multi-agent systems](https://github.com/Sumukh-2006/Structural-Containment-in-LLM-Multi-Agent-Systems)** · team research
+<details>
+<summary><code>cat agent-containment.md</code>&nbsp; cutting the loops a hacked agent spreads through</summary>
+<br>
 
-```text
-runtime trust graph → strongly connected components → feedback vertex set → revoke
-```
+Finds the smallest set of agents to cut off so a compromise cannot keep circulating. Team research at the CCBD-CDSAML Lab.
 
-<img src="assets/containment.svg" width="100%" alt="Animation: a compromised agent, the agents it can reach, the cycles among them, and the minimum feedback vertex set that is revoked so the reachable graph becomes acyclic">
+- Compared with 9 other policies over 2,000 simulated runs
+- Protocol model checked in TLA+ on 4 example network shapes
 
-<!--
-  Results chart: enable once data/containment_results.json is filled with verified numbers.
-    python scripts/build_results.py     (refuses to render until the data is complete)
-  then uncomment:
-<img src="assets/containment-results.svg" width="100%" alt="Agent containment compared with nine baseline policies">
--->
+<img src="assets/containment.svg" width="100%" alt="Animation: a compromised agent, the agents it can reach, the cycles among them, and the smallest set that is cut off to break those cycles">
 
-- A graph-based method for containing a compromised agent by cutting the cycles it can spread through
-- Simulator comparing the method against 9 baseline policies
-- TLA+ models checked on 4 symbolic topology abstractions
-- `Python` `NetworkX` `Pandas` `SciPy` `TLA+`
+</details>
 
-## `~ $ stats --languages`
+<details>
+<summary><code>cat pathsnap.md</code>&nbsp; five map-matching methods, one fair test</summary>
+<br>
 
-<img src="assets/languages.svg" width="100%" alt="Languages by code lines added in my commits">
+Works out which roads a vehicle really used from a noisy GPS trail. Hackathon project, team of 3.
 
-## `~ $ stats --activity`
+- The best two methods matched 99.3% of road distance correctly on 10 test drives
 
-<img src="assets/activity.svg" width="100%" alt="Commit activity across the five project repositories">
+</details>
 
 ## `~ $ cat stack.txt`
 
-| Area | Tools |
-|---|---|
-| Languages | Python, JavaScript, C++, C, SQL, HTML/CSS |
-| Web and backend | React, Next.js, Node.js, FastAPI, REST APIs, JWT, PostgreSQL, MongoDB, pgvector, Neo4j, Redis |
-| Engineering | Data structures and algorithms, OOP, debugging, GitHub Actions, Git, Docker, Claude Code |
-| Data and ML | Kafka, PySpark Structured Streaming, Iceberg, HDFS, scikit-learn, XGBoost |
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/toolbox-phone-dark.svg">
+  <source media="(max-width: 640px)" srcset="assets/toolbox-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/toolbox-dark.svg">
+  <img src="assets/toolbox-light.svg" width="100%" alt="Backend: FastAPI, Node.js, Next.js, REST APIs, JWT, Redis. Data: PostgreSQL, MongoDB, pgvector, Kafka, Spark, Iceberg, HDFS. Languages: Python, C++, C, JavaScript, SQL. Tools: Git, GitHub Actions, Docker, GoogleTest, scikit-learn, XGBoost.">
+</picture>
 
-<sub>Activity, languages and orbit refresh daily via GitHub Actions (<code>scripts/</code>).</sub>
+## `~ $ open portfolio`
+
+<a href="https://sumukhshandilya.vercel.app/"><picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/signoff-phone-dark.svg">
+  <source media="(max-width: 640px)" srcset="assets/signoff-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/signoff-dark.svg">
+  <img src="assets/signoff-light.svg" width="100%" alt="Got a hard problem? Send it over. Signed, Sumukh. Opens my portfolio.">
+</picture></a>
