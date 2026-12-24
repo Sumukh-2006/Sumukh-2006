@@ -363,15 +363,17 @@ ICONS = {  # line icons from the portfolio, on a 24 x 24 grid
     "Portfolio": '<rect x="3" y="4.500" width="18" height="15" rx="3"/><path d="M3 9h18M6.500 6.800h.1M9.500 6.800h.1"/>',
     "LinkedIn": '<rect x="3" y="3" width="18" height="18" rx="4.600"/><path d="M8 11v5.500M8 7.900v.1M12 16.500V11M12 13.400a2.600 2.600 0 0 1 5.200 0v3.100"/>',
     "LeetCode": '<path d="M16.200 3.800 6.900 13.100a3 3 0 0 0 0 4.200l3.300 3.300a3 3 0 0 0 4.200 0l3.200-3.200"/><path d="M10.300 14.200H20"/>',
+    "Codeforces": '<rect x="3" y="9.500" width="4.400" height="11" rx="1.400"/><rect x="9.800" y="3.500" width="4.400" height="17" rx="1.400"/><rect x="16.600" y="12.500" width="4.400" height="8" rx="1.400"/>',
 }
 
 
 def button(c, name):
+    """A pill link with 5 px of clear space around it, so neighbours and wrapped rows never touch."""
     solid, w = name == "Portfolio", math.ceil(width(name, "bold", 16) + 60)
     ink = c["bg"] if solid else c["fg"]
     b = (f'<rect x=".75" y=".75" width="{w-1.5}" height="38.5" rx="19.25" fill="{c["fg"] if solid else c["bg"]}" stroke="{c["fg"] if solid else c["line"]}" stroke-opacity="{1 if solid else .35}" stroke-width="1.5"/>'
          f'<g transform="translate(15 10.500) scale(.8)" fill="none" stroke="{ink}" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</g>')
-    return svg(w, 40, name, b + text(42, 25.6, name, 16, ink, "bold"))
+    return svg(w + 10, 50, name, f'<g transform="translate(5 5)">{b}{text(42, 25.6, name, 16, ink, "bold")}</g>')
 
 
 TOOLS = [
