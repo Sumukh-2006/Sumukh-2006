@@ -5,7 +5,14 @@
   <img src="assets/hero-light.svg" width="100%" alt="Sumukh Shandilya, computer science student and backend engineer. CGPA 9.34, 550 LeetCode problems, Research Associate. A MacBook starts a backend, loses one of its servers, and the backend keeps running.">
 </picture>
 
-<a href="https://sumukhshandilya.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/portfolio-dark.svg"><img src="assets/buttons/portfolio-light.svg" height="40" alt="Portfolio"></picture></a> <a href="https://www.linkedin.com/in/sumukh-shandilya-2172393a1/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/linkedin-dark.svg"><img src="assets/buttons/linkedin-light.svg" height="40" alt="LinkedIn"></picture></a> <a href="https://leetcode.com/u/Sumukh_Shandilya/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/leetcode-dark.svg"><img src="assets/buttons/leetcode-light.svg" height="40" alt="LeetCode"></picture></a>
+<p align="center">
+<br>
+<a href="https://sumukhshandilya.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/portfolio-dark.svg"><img src="assets/buttons/portfolio-light.svg" height="50" alt="Portfolio"></picture></a>
+<a href="https://www.linkedin.com/in/sumukh-shandilya-2172393a1/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/linkedin-dark.svg"><img src="assets/buttons/linkedin-light.svg" height="50" alt="LinkedIn"></picture></a>
+<a href="https://leetcode.com/u/Sumukh_Shandilya/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/leetcode-dark.svg"><img src="assets/buttons/leetcode-light.svg" height="50" alt="LeetCode"></picture></a>
+<a href="https://codeforces.com/profile/shandilya.ai.2006"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/codeforces-dark.svg"><img src="assets/buttons/codeforces-light.svg" height="50" alt="Codeforces"></picture></a>
+<br><br>
+</p>
 
 ## `~ $ whoami`
 
@@ -108,4 +115,4 @@ Works out which roads a vehicle really used from a noisy GPS trail. Hackathon pr
 
 ## `~ $ open portfolio`
 
-<a href="https://sumukhshandilya.vercel.app/"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/signoff-phone-dark.svg"><source media="(max-width: 640px)" srcset="assets/signoff-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/signoff-dark.svg"><img src="assets/signoff-light.svg" width="100%" alt="Got a hard problem? Send it over. Signed, Sumukh. Opens my portfolio."></picture></a>
+<a href="https://sumukhshandilya.vercel.app/#contact-me"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/signoff-phone-dark.svg"><source media="(max-width: 640px)" srcset="assets/signoff-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/signoff-dark.svg"><img src="assets/signoff-light.svg" width="100%" alt="Got a hard problem? Send it over. Signed, Sumukh. Opens my contact details."></picture></a>
