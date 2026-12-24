@@ -30,9 +30,9 @@ focus: machine learning · backend software engineering · data systems
 | # | Project | In one line | Highlight |
 |:-:|---|---|---|
 | 01 | [**Fraud Monitor**](https://github.com/Sumukh-2006/Distributed-Fraud-Monitoring-System) | Near real-time distributed fraud detection | **0** mismatches on baseline |
-| 02 | [**InternTrack**](https://github.com/Sumukh-2006/DBMS_Mini-Project) | Campus internship placement platform | **17**-table SQL schema |
-| 03 | [**Hospital System**](https://github.com/Sumukh-2006/SE-Mini-Project_Team-H-12) | Role-based hospital workflows in the terminal | **32** GoogleTest cases |
-| 04 | [**GigKavach**](https://github.com/Sumukh-2006/DEVTrails) | Parametric income protection for gig workers | Hackathon build |
+| 02 | [**InternTrack**](https://github.com/Sumukh-2006/InternTrack) | Campus internship placement platform | **17**-table SQL schema |
+| 03 | [**Hospital System**](https://github.com/Sumukh-2006/CareConsole) | Role-based hospital workflows in the terminal | **32** GoogleTest cases |
+| 04 | [**GigKavach**](https://github.com/Sumukh-2006/GigKavach) | Parametric income protection for gig workers | Hackathon build |
 | 05 | [**Agent Containment**](https://github.com/Sumukh-2006/Structural-Containment-in-LLM-Multi-Agent-Systems) | Containing compromised agents in multi-agent LLM systems | TLA+ model checked |
 
 ## `~ $ git log --projects`
@@ -55,7 +55,7 @@ Kafka → Spark Structured Streaming → Iceberg on HDFS → Streamlit dashboard
 
 ## `~ $ cat interntrack.md`
 
-**[InternTrack](https://github.com/Sumukh-2006/DBMS_Mini-Project): internship placement platform** · team of 2
+**[InternTrack](https://github.com/Sumukh-2006/InternTrack): internship placement platform** · team of 2
 
 ```text
 student · recruiter · admin portals → Next.js route handlers
@@ -71,7 +71,7 @@ student · recruiter · admin portals → Next.js route handlers
 
 ## `~ $ cat hospital-system.md`
 
-**[Hospital Management System](https://github.com/Sumukh-2006/SE-Mini-Project_Team-H-12)** · team of 4, two sprints
+**[Hospital Management System](https://github.com/Sumukh-2006/CareConsole)** · team of 4, two sprints
 
 ```text
 console UI → service layer (validation, permissions)
@@ -86,7 +86,7 @@ console UI → service layer (validation, permissions)
 
 ## `~ $ cat gigkavach.md`
 
-**[GigKavach](https://github.com/Sumukh-2006/DEVTrails): parametric income protection** · team of 4, hackathon project
+**[GigKavach](https://github.com/Sumukh-2006/GigKavach): parametric income protection** · team of 4, hackathon project
 
 ```text
 weather, air-quality and social signals → pin-code disruption index (every 5 min)
