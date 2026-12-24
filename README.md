@@ -31,7 +31,7 @@ focus: machine learning · backend software engineering · data systems
 |:-:|---|---|---|
 | 01 | [**Fraud Monitor**](https://github.com/Sumukh-2006/Distributed-Fraud-Monitoring-System) | Near real-time distributed fraud detection | **0** mismatches on baseline |
 | 02 | [**InternTrack**](https://github.com/Sumukh-2006/InternTrack) | Campus internship placement platform | **17**-table SQL schema |
-| 03 | [**Hospital System**](https://github.com/Sumukh-2006/CareConsole) | Role-based hospital workflows in the terminal | **32** GoogleTest cases |
+| 03 | [**CareConsole**](https://github.com/Sumukh-2006/CareConsole) | Role-based hospital workflows in the terminal | **32** GoogleTest cases |
 | 04 | [**GigKavach**](https://github.com/Sumukh-2006/GigKavach) | Parametric income protection for gig workers | Hackathon build |
 | 05 | [**Agent Containment**](https://github.com/Sumukh-2006/Structural-Containment-in-LLM-Multi-Agent-Systems) | Containing compromised agents in multi-agent LLM systems | TLA+ model checked |
 
@@ -69,9 +69,9 @@ student · recruiter · admin portals → Next.js route handlers
 - 40 database and HTTP tests, including concurrency scenarios
 - `Next.js` `Node.js` `PostgreSQL` `pgvector` `MongoDB` `Docker Compose`
 
-## `~ $ cat hospital-system.md`
+## `~ $ cat careconsole.md`
 
-**[Hospital Management System](https://github.com/Sumukh-2006/CareConsole)** · team of 4, two sprints
+**[CareConsole](https://github.com/Sumukh-2006/CareConsole): hospital management system** · team of 4, two sprints
 
 ```text
 console UI → service layer (validation, permissions)
