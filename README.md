@@ -108,9 +108,4 @@ Works out which roads a vehicle really used from a noisy GPS trail. Hackathon pr
 
 ## `~ $ open portfolio`
 
-<a href="https://sumukhshandilya.vercel.app/"><picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/signoff-phone-dark.svg">
-  <source media="(max-width: 640px)" srcset="assets/signoff-phone-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/signoff-dark.svg">
-  <img src="assets/signoff-light.svg" width="100%" alt="Got a hard problem? Send it over. Signed, Sumukh. Opens my portfolio.">
-</picture></a>
+<a href="https://sumukhshandilya.vercel.app/"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/signoff-phone-dark.svg"><source media="(max-width: 640px)" srcset="assets/signoff-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/signoff-dark.svg"><img src="assets/signoff-light.svg" width="100%" alt="Got a hard problem? Send it over. Signed, Sumukh. Opens my portfolio."></picture></a>
