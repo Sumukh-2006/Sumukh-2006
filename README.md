@@ -26,7 +26,7 @@ Click a picture to open the project. Each one has a short video.
 
 <a href="https://github.com/Sumukh-2006/Distributed-Fraud-Monitoring-System"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tiles/fraud-dark.svg"><img src="assets/tiles/fraud-light.svg" width="404" alt="Fraud Monitor: catches suspicious payments as they happen"></picture></a>&nbsp;
 <a href="https://github.com/Sumukh-2006/InternTrack"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tiles/interntrack-dark.svg"><img src="assets/tiles/interntrack-light.svg" width="404" alt="InternTrack: campus placements, from application to offer"></picture></a>
-<a href="https://github.com/Sumukh-2006/CareConsole"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tiles/careconsole-dark.svg"><img src="assets/tiles/careconsole-light.svg" width="404" alt="CareConsole: a hospital front desk that lives in the terminal"></picture></a>&nbsp;
+<a href="https://github.com/Sumukh-2006/MicroCrate"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tiles/microcrate-dark.svg"><img src="assets/tiles/microcrate-light.svg" width="404" alt="MicroCrate: a tiny Docker, built from raw system calls"></picture></a>&nbsp;
 <a href="https://github.com/Sumukh-2006/GigKavach"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tiles/gigkavach-dark.svg"><img src="assets/tiles/gigkavach-light.svg" width="404" alt="GigKavach: income cover for gig workers in bad weather"></picture></a>
 <a href="https://github.com/Sumukh-2006/Structural-Containment-in-LLM-Multi-Agent-Systems"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tiles/containment-dark.svg"><img src="assets/tiles/containment-light.svg" width="404" alt="Agent Containment: stops one hacked AI agent infecting the rest"></picture></a>&nbsp;
 <a href="https://github.com/Sumukh-2006/PathSnap"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tiles/pathsnap-dark.svg"><img src="assets/tiles/pathsnap-light.svg" width="404" alt="PathSnap: turns messy GPS into the road really driven"></picture></a>
@@ -58,14 +58,14 @@ Next.js on top of PostgreSQL with pgvector for core records, and MongoDB for doc
 </details>
 
 <details>
-<summary><code>cat careconsole.md</code>&nbsp; bookings, roles and logins for a hospital, in C++17</summary>
+<summary><code>cat microcrate.md</code>&nbsp; a container runtime in C, with its own Linux kernel module</summary>
 <br>
 
-A console app with a service layer over SQLite, for admins, receptionists and doctors. Team of 4, two sprints.
+Each container gets private processes, files and network, a system call filter and a memory limit.
 
-- **My part:** login with salted SHA-256, role-based access, three-attempt lockout and parameterized SQL
-- 15-minute appointment slots, checked against availability and existing bookings
-- 32 GoogleTest cases, with cppcheck and Valgrind in GitHub Actions
+- Whole-container memory limits, `exec` into running containers, a 39-call filter and shared copy-on-write file systems
+- Fixed a bug that silently switched off memory limits on busy containers within a second
+- 72 automated checks, run inside a real Ubuntu kernel on every push
 
 </details>
 
