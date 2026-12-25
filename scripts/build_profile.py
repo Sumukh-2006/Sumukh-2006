@@ -343,6 +343,23 @@ def pathsnap(c):
     return css, b
 
 
+def craft(c, w=416):
+    """A branch leaves main, both sides move on, and a merge joins them again."""
+    n = 2 if w > 500 else 1
+    step, b, t = w / n, "", 0
+    dot = lambda x, y, d: f'<circle class="n" style="animation-delay:{d:.1f}s" cx="{x:.0f}" cy="{y}" r="9.5" fill="{c["fg"]}" stroke="{c["bg"]}" stroke-width="4"/>'
+    b += f'<path class="l" pathLength="1" d="M0 86H{w}" fill="none" stroke="{c["fg"]}" stroke-width="4"/>'
+    for i in range(n):
+        x, d = i * step, 2.4 * i / n
+        b += (f'<path class="l" style="animation-delay:{d + .5:.1f}s" pathLength="1" d="M{x + 80:.0f} 86C{x + 112:.0f} 86 {x + 108:.0f} 34 {x + 144:.0f} 34H{x + step - 144:.0f}C{x + step - 108:.0f} 34 {x + step - 112:.0f} 86 {x + step - 80:.0f} 86" fill="none" stroke="{c["dim"]}" stroke-width="3.5"/>')
+        b += dot(x + 80, 86, d + .2) + dot(x + step * .37, 34, d + .9) + dot(x + step * .5, 86, d + 1.1) + dot(x + step * .63, 34, d + 1.4)
+        b += dot(x + step - 80, 86, d + 1.9) + f'<circle class="z" style="animation-delay:{d + 1.9:.1f}s" cx="{x + step - 80:.0f}" cy="86" r="18" fill="none" stroke="{c["fg"]}" stroke-width="2.5"/>'
+    css = (".l{stroke-dasharray:1 1;animation:l 8s ease-in-out infinite backwards}@keyframes l{0%{stroke-dashoffset:1}28%,86%{stroke-dashoffset:0;opacity:1}94%,to{stroke-dashoffset:0;opacity:0}}"
+           ".n{transform-box:fill-box;transform-origin:center;animation:n 8s ease-out infinite backwards}@keyframes n{0%{transform:scale(0)}5%{transform:scale(1.35)}9%,62%{transform:none;opacity:1}70%,to{transform:none;opacity:0}}"
+           ".z{transform-box:fill-box;transform-origin:center;animation:z 8s ease-out infinite backwards}@keyframes z{0%{transform:scale(.4);opacity:0}8%,62%{transform:none;opacity:1}70%,to{opacity:0}}")
+    return css, b
+
+
 CARDS = [
     ("fraud", fraud, "Fraud Monitor", "Catches suspicious payments as they happen", "Spark, Kafka, Iceberg, HDFS"),
     ("interntrack", intern, "InternTrack", "Campus placements, from application to offer", "Next.js, PostgreSQL, MongoDB"),
@@ -350,17 +367,18 @@ CARDS = [
     ("gigkavach", gig, "GigKavach", "Income cover for gig workers in bad weather", "FastAPI, React, XGBoost"),
     ("containment", contain, "Agent Containment", "Stops one hacked AI agent infecting the rest", "Python, NetworkX, TLA+"),
     ("pathsnap", pathsnap, "PathSnap", "Turns messy GPS into the road really driven", "Python, map matching"),
+    ("commitcraft", craft, "CommitCraft", "A working Git that can clone, merge and push", "C, zlib, OpenSSL, libcurl"),
 ]
 
 
-def card(c, draw, title, line, tools):
-    css, art = draw(c)
-    b = (f'<defs><radialGradient id="g" gradientUnits="userSpaceOnUse" cx="370" cy="40" r="300"><stop offset="0" stop-color="{c["fg"]}" stop-opacity="{c["glow"]*.55:.2f}"/>'
-         f'<stop offset="1" stop-color="{c["fg"]}" stop-opacity="0"/></radialGradient><clipPath id="k"><path d="M1.5 124V11a15 15 0 0 1 15-15H399.500a15 15 0 0 1 15 15V124z"/></clipPath></defs>'
-         f'<rect x=".75" y=".75" width="414.5" height="242.5" rx="16" fill="{c["bg"]}"/><rect x=".75" y=".75" width="414.5" height="242.5" rx="16" fill="url(#g)" stroke="{c["line"]}" stroke-opacity="{c["lo"]}" stroke-width="1.5"/>'
+def card(c, draw, title, line, tools, w=416):
+    css, art = draw(c, w) if w != 416 else draw(c)
+    b = (f'<defs><radialGradient id="g" gradientUnits="userSpaceOnUse" cx="{w-46}" cy="40" r="300"><stop offset="0" stop-color="{c["fg"]}" stop-opacity="{c["glow"]*.55:.2f}"/>'
+         f'<stop offset="1" stop-color="{c["fg"]}" stop-opacity="0"/></radialGradient><clipPath id="k"><path d="M1.5 124V11a15 15 0 0 1 15-15H{w-16.5:.3f}a15 15 0 0 1 15 15V124z"/></clipPath></defs>'
+         f'<rect x=".75" y=".75" width="{w-1.5}" height="242.5" rx="16" fill="{c["bg"]}"/><rect x=".75" y=".75" width="{w-1.5}" height="242.5" rx="16" fill="url(#g)" stroke="{c["line"]}" stroke-opacity="{c["lo"]}" stroke-width="1.5"/>'
          f'<g transform="translate(0 6)"><g clip-path="url(#k)">{art}</g></g>')
     b += text(20, 163, title, 25, c["fg"], "display") + text(20, 187, line, 15.5, c["mut"]) + pill(c, 19, 201, tools, 13, 27, pad=12)[0]
-    return svg(416, 252, f"{title}: {line}. Built with {tools}.", b, css)
+    return svg(w, 252, f"{title}: {line}. Built with {tools}.", b, css)
 
 
 # ---------------------------------------------------------------- buttons, toolbox, sign-off
@@ -441,3 +459,5 @@ if __name__ == "__main__":
             save(f"assets/buttons/{name.lower()}-{mode}.svg", button(c, name))
         for key, draw, *rest in CARDS:
             save(f"assets/tiles/{key}-{mode}.svg", card(c, draw, *rest))
+            if key == "commitcraft":  # the seventh card fills its own row on wide screens
+                save(f"assets/tiles/{key}-wide-{mode}.svg", card(c, draw, *rest, w=846))
