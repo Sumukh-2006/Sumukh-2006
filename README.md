@@ -2,7 +2,7 @@
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/hero-phone-dark.svg">
   <source media="(max-width: 640px)" srcset="assets/hero-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" width="100%" alt="Sumukh Shandilya, computer science student and backend engineer. CGPA 9.34, 550 LeetCode problems, Research Associate. A MacBook starts a backend, loses one of its servers, and the backend keeps running.">
+  <img src="assets/hero-light.svg" width="100%" alt="Sumukh Shandilya, computer science student and backend engineer. CGPA 9.34, 550+ LeetCode problems, Research Associate. A MacBook starts a backend, loses one of its servers, and the backend keeps running.">
 </picture>
 
 <p align="center">

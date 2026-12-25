@@ -218,9 +218,9 @@ def draw_name(c, x, y, size):
             f'{b}<g clip-path="url(#nm)"><rect class="sh" x="0" y="{y-size:.0f}" width="150" height="{size*2.4:.0f}" fill="url(#sg)" transform="translate(-170)"/></g>')
 
 
-LABEL = ("Sumukh Shandilya. Computer science student and backend engineer. CGPA 9.34, 550 LeetCode problems, Research Associate. "
+LABEL = ("Sumukh Shandilya. Computer science student and backend engineer. CGPA 9.34, 550+ LeetCode problems, Research Associate. "
          "A MacBook starts a backend, loses one of its servers, and the backend keeps running.")
-CHIPS = ("CGPA 9.34", "550 LeetCode problems", "Research Associate")
+CHIPS = ("CGPA 9.34", "550+ LeetCode problems", "Research Associate")
 
 
 def chips(c, x, y, limit, size, h):
