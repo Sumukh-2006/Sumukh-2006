@@ -30,6 +30,7 @@ Click a picture to open the project. Each one has a short video.
 <a href="https://github.com/Sumukh-2006/GigKavach"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tiles/gigkavach-dark.svg"><img src="assets/tiles/gigkavach-light.svg" width="404" alt="GigKavach: income cover for gig workers in bad weather"></picture></a>
 <a href="https://github.com/Sumukh-2006/Structural-Containment-in-LLM-Multi-Agent-Systems"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tiles/containment-dark.svg"><img src="assets/tiles/containment-light.svg" width="404" alt="Agent Containment: stops one hacked AI agent infecting the rest"></picture></a>&nbsp;
 <a href="https://github.com/Sumukh-2006/PathSnap"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tiles/pathsnap-dark.svg"><img src="assets/tiles/pathsnap-light.svg" width="404" alt="PathSnap: turns messy GPS into the road really driven"></picture></a>
+<a href="https://github.com/Sumukh-2006/CommitCraft"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/tiles/commitcraft-dark.svg"><source media="(max-width: 640px)" srcset="assets/tiles/commitcraft-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/tiles/commitcraft-wide-dark.svg"><img src="assets/tiles/commitcraft-wide-light.svg" width="816" alt="CommitCraft: a working Git that can clone, merge and push"></picture></a>
 
 **Want the engineering details?** Open a file.
 
@@ -78,6 +79,18 @@ Weather, air-quality and social signals become a score that decides when a deliv
 - **My part:** the FastAPI backend and disruption score engine, the payout calculation API and the NLP integration
 - Falls back to other sources when a live feed fails
 - XGBoost works out the payout amount; the actual bank transfer is not implemented
+
+</details>
+
+<details>
+<summary><code>cat commitcraft.md</code>&nbsp; a Git-compatible version control system in C, tested against Git itself</summary>
+<br>
+
+It reads and writes Git's own file format, so both programs can work on the same repository.
+
+- Three-way merges, delta-compressed packs, and clone, fetch and push over HTTP
+- 37,440 random steps run in both programs gave the same commit ids, index and status
+- Stopped at each of 109 write steps, and the repository was never left broken
 
 </details>
 
