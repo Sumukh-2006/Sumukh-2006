@@ -282,12 +282,18 @@ def intern(c):
     return css, b
 
 
-def care(c):
-    """A heartbeat travels along the monitor."""
-    d = "M24 76h70l9-14h10l10-42 16 82 12-38 16 12h66l9-14h10l10-42 16 82 12-38 16 12h76"
-    line = f'd="{d}" fill="none" stroke="{c["fg"]}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"'
-    css = ".e{stroke-dasharray:.35 .65;animation:e 3.2s linear infinite}@keyframes e{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){.e{stroke-dasharray:none}}"
-    return css, f'<path {line} opacity=".22"/><path class="e" pathLength="1" {line}/>'
+def crate(c):
+    """Three containers share a machine. The one that passes its memory limit is stopped."""
+    b = ""
+    for n, x in enumerate((38, 158, 278)):
+        b += (f'<g{" class=\"s\"" if n == 1 else ""}><rect x="{x}" y="14" width="100" height="96" rx="12" fill="{c["bg"]}" stroke="{c["fg"]}" stroke-width="3"/>'
+              f'<rect class="{"abc"[n]}" x="{x+9}" y="23" width="82" height="78" rx="5" fill="{c["fg"]}"/>'
+              f'<path d="M{x-8} 44h116" stroke="{c["bg"]}" stroke-width="7"/><path d="M{x-8} 44h116" stroke="{c["dim"]}" stroke-width="2.5" stroke-dasharray="6 5"/></g>')
+    css = (".a,.b,.c{transform-box:fill-box;transform-origin:50% 100%}.a{transform:scaleY(.32);animation:a 4s ease-in-out infinite}.c{transform:scaleY(.5);animation:c 5s ease-in-out infinite}"
+           "@keyframes a{50%{transform:scaleY(.48)}}@keyframes c{50%{transform:scaleY(.3)}}"
+           ".b{transform:scaleY(.6);animation:b 6s linear infinite}@keyframes b{0%{transform:scaleY(.06);opacity:1}58%,66%{transform:scaleY(1);opacity:1}72%{transform:scaleY(1);opacity:0}73%,92%{transform:scaleY(.06);opacity:0}to{transform:scaleY(.06);opacity:1}}"
+           ".s{animation:s 6s linear infinite}@keyframes s{0%,57%,67%,to{transform:none}59%,63%{transform:translateX(-4px)}61%,65%{transform:translateX(4px)}}")
+    return css, b
 
 
 def gig(c):
@@ -340,7 +346,7 @@ def pathsnap(c):
 CARDS = [
     ("fraud", fraud, "Fraud Monitor", "Catches suspicious payments as they happen", "Spark, Kafka, Iceberg, HDFS"),
     ("interntrack", intern, "InternTrack", "Campus placements, from application to offer", "Next.js, PostgreSQL, MongoDB"),
-    ("careconsole", care, "CareConsole", "A hospital front desk that lives in the terminal", "C++17, SQLite, GoogleTest"),
+    ("microcrate", crate, "MicroCrate", "A tiny Docker, built from raw system calls", "C, Linux kernel, cgroups"),
     ("gigkavach", gig, "GigKavach", "Income cover for gig workers in bad weather", "FastAPI, React, XGBoost"),
     ("containment", contain, "Agent Containment", "Stops one hacked AI agent infecting the rest", "Python, NetworkX, TLA+"),
     ("pathsnap", pathsnap, "PathSnap", "Turns messy GPS into the road really driven", "Python, map matching"),
