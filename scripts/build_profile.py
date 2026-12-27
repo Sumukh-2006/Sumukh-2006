@@ -402,9 +402,9 @@ def button(c, name):
 
 TOOLS = [
     ("Backend", ("FastAPI", "Node.js", "Next.js", "REST APIs", "JWT", "Redis")),
-    ("Data", ("PostgreSQL", "MongoDB", "pgvector", "Kafka", "Spark", "Iceberg", "HDFS")),
+    ("Data", ("PostgreSQL", "MongoDB", "pgvector", "Kafka", "Spark", "GraphFrames", "Iceberg", "HDFS")),
     ("Languages", ("Python", "C++", "C", "JavaScript", "SQL")),
-    ("Tools", ("Git", "GitHub Actions", "Docker", "GoogleTest", "scikit-learn", "XGBoost")),
+    ("Tools", ("Git", "GitHub Actions", "Docker", "Azure", "GoogleTest", "scikit-learn", "XGBoost")),
 ]
 
 
