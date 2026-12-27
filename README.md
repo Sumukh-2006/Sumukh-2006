@@ -48,14 +48,16 @@ Kafka feeds Spark, which scores each payment with fixed rules, a trained model a
 </details>
 
 <details>
-<summary><code>cat interntrack.md</code>&nbsp; student, recruiter and admin portals on one 17-table database</summary>
+<summary><code>cat interntrack.md</code>&nbsp; campus placements, with search that understands meaning</summary>
 <br>
 
-Next.js on top of PostgreSQL with pgvector for core records, and MongoDB for documents and reviews. Team of 2.
+Student, recruiter and placement cell portals in Next.js. PostgreSQL with pgvector holds the core records, and MongoDB holds documents and reviews. Team of 2. **[Try the demo](https://dbms-mini-project-sand.vercel.app)** · **[Watch the video](https://github.com/Sumukh-2006/InternTrack#watch-it-in-under-a-minute)**
 
+- Students describe the work they want, and an AI model inside the app finds the closest roles
+- The right role came first in 20 of 22 reworded searches, against 1 with exact words (a small check on sample postings)
 - Row locks settle competing offers, and triggers block clashing interviews
 - Recommendations blend skill coverage (60%) with pgvector similarity (40%)
-- 40 database and HTTP tests, including concurrency scenarios
+- 120 automated tests, including students racing for the same seat
 
 </details>
 
