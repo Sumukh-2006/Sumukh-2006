@@ -35,14 +35,15 @@ Click a picture to open the project. Each one has a short video.
 **Want the engineering details?** Open a file.
 
 <details>
-<summary><code>cat fraud-monitor.md</code>&nbsp; 2,000 payments scored in near real time, even when parts of the cluster fail</summary>
+<summary><code>cat fraud-monitor.md</code>&nbsp; live payments scored within seconds, even when parts of the cluster fail</summary>
 <br>
 
-Kafka feeds Spark Structured Streaming, which writes to Iceberg tables on HDFS and a Streamlit dashboard. Team of 3.
+Kafka feeds Spark, which scores each payment with fixed rules, a trained model and an account graph, then stores the result in Iceberg tables on HDFS. **[Try the demo](https://distributed-fraud-monitoring-system.streamlit.app/)**
 
-- **My part:** the storage and compute backend (HDFS, Iceberg and the Spark executors processing the Kafka stream), plus the verifier, the Spark SQL endpoint and the dashboard
-- 1,990 decisions and 129 alerts with 0 mismatches against the expected answers
-- Recovered from an executor failure by itself, and from a driver failure after a restart
+- Flags 86% of fraud, against 26% with rules alone, at 6.3 false alerts per 1,000 honest payments (synthetic data)
+- 0 of 5,000 results changed in each of 7 failure tests, and again after one of 3 Azure machines was switched off
+- Keeps up with 500 payments a second on one 4-core machine, and ran for 24 hours on Azure with no restarts
+- **My part:** version 2, after building the storage, Spark executors, verifier and dashboard for version 1 in a team of 3
 
 </details>
 
@@ -123,7 +124,7 @@ Works out which roads a vehicle really used from a noisy GPS trail. Hackathon pr
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/toolbox-phone-dark.svg">
   <source media="(max-width: 640px)" srcset="assets/toolbox-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/toolbox-dark.svg">
-  <img src="assets/toolbox-light.svg" width="100%" alt="Backend: FastAPI, Node.js, Next.js, REST APIs, JWT, Redis. Data: PostgreSQL, MongoDB, pgvector, Kafka, Spark, Iceberg, HDFS. Languages: Python, C++, C, JavaScript, SQL. Tools: Git, GitHub Actions, Docker, GoogleTest, scikit-learn, XGBoost.">
+  <img src="assets/toolbox-light.svg" width="100%" alt="Backend: FastAPI, Node.js, Next.js, REST APIs, JWT, Redis. Data: PostgreSQL, MongoDB, pgvector, Kafka, Spark, GraphFrames, Iceberg, HDFS. Languages: Python, C++, C, JavaScript, SQL. Tools: Git, GitHub Actions, Docker, Azure, GoogleTest, scikit-learn, XGBoost.">
 </picture>
 
 ## `~ $ open portfolio`
