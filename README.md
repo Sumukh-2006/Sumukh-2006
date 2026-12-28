@@ -38,7 +38,7 @@ Click a picture to open the project. Each one has a short video.
 <summary><code>cat fraud-monitor.md</code>&nbsp; live payments scored within seconds, even when parts of the cluster fail</summary>
 <br>
 
-Kafka feeds Spark, which scores each payment with fixed rules, a trained model and an account graph, then stores the result in Iceberg tables on HDFS. **[Try the demo](https://fraudwatch-sumukh.vercel.app/)**
+Kafka feeds Spark, which scores each payment with fixed rules, a trained model and an account graph, then stores the result in Iceberg tables on HDFS. **[Try the demo](https://dist-fraudwatch.vercel.app/)**
 
 - Flags 86% of fraud, against 26% with rules alone, at 6.3 false alerts per 1,000 honest payments (synthetic data)
 - 0 of 5,000 results changed in each of 7 failure tests, and again after one of 3 Azure machines was switched off
