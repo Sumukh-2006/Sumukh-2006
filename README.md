@@ -89,11 +89,12 @@ Weather, air-quality and social signals become a score that decides when a deliv
 <summary><code>cat commitcraft.md</code>&nbsp; a Git-compatible version control system in C, tested against Git itself</summary>
 <br>
 
-It reads and writes Git's own file format, so both programs can work on the same repository.
+It reads and writes Git's own file format, so both programs can work on the same repository. **[Try it in your browser](https://commitcraft-git.vercel.app/)** · **[Watch the video](https://github.com/Sumukh-2006/CommitCraft#watch-it)**
 
 - Three-way merges, delta-compressed packs, and clone, fetch and push over HTTP
 - 37,440 random steps run in both programs gave the same commit ids, index and status
 - Stopped at each of 109 write steps, and the repository was never left broken
+- The website runs the same C code in the browser, with a terminal, a live commit tree and a crash you can cause yourself
 
 </details>
 
