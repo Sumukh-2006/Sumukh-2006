@@ -78,7 +78,7 @@ Each container gets private processes, files and network, a system call filter a
 <summary><code>cat gigkavach.md</code>&nbsp; a disruption score for every pin code, every 5 minutes</summary>
 <br>
 
-Weather, air quality, news and government alerts become a score that decides when a delivery rider should be paid, with no claim form. **[Try the demo](https://gigkavach-live.vercel.app)** · **[Watch the video](https://github.com/Sumukh-2006/GigKavach#watch-it-in-76-seconds)**
+Weather, air quality, news and government alerts become a score that decides when a delivery rider should be paid, with no claim form. **[Try the demo](https://gigkavach-live.vercel.app)** · **[Watch the video](https://github.com/Sumukh-2006/GigKavach#watch-it-in-96-seconds)**
 
 - Start a pretend storm and watch the claims, fraud checks, payouts and messages happen in about ten seconds
 - Redis, the main database or a worker can stop in the middle of a storm, and nobody is paid twice
